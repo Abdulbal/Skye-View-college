@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Crestwood Academy — 3D</title>
+<meta name="description" content="Crestwood Academy is a college-preparatory school offering rigorous academics and a close-knit campus community." />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.4/tailwind.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { DEFAULT: "#0A2342", light: "#16345E", deep: "#061529" },
+          gold: { DEFAULT: "#FFD700", soft: "#F2C744", dim: "#B89B2E" },
+          paper: "#F7F5EF",
+        },
+        fontFamily: { display: ["Fraunces", "serif"], body: ["Manrope", "sans-serif"] },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; }
+  h1,h2,h3,h4 { font-family: 'Fraunces', serif; }
+  .navy-grain {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,215,0,0.08), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(255,215,0,0.06), transparent 45%);
+  }
+  .gold-rule { height:1px; background: linear-gradient(90deg, transparent, #FFD700, transparent); }
+  .shadow-gold { box-shadow: 0 0 0 1px rgba(255,215,0,0.35), 0 8px 30px rgba(0,0,0,0.25); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .nav-glass { background: rgba(10,35,66,0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+  .flip-scene { perspective: 1600px; }
+  .flip-card { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition: transform .9s cubic-bezier(.22,1,.36,1); }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .flip-back { transform: rotateY(180deg); }
+
+  input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #FFD700; outline-offset: 3px;
+  }
+
+  #scene-canvas { position:absolute; inset:0; width:100%; height:100%; cursor: grab; touch-action: none; }
+  #scene-canvas:active { cursor: grabbing; }
+  #scene-hint {
+    position:absolute; bottom: 4.5rem; left:50%; transform:translateX(-50%);
+    font-size:11px; letter-spacing:.15em; text-transform:uppercase; color: rgba(255,255,255,.45);
+    pointer-events:none;
+  }
+</style>
+</head>
+<body class="bg-paper text-navy antialiased">
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2">
+      <span class="h-8 w-8 rounded-full border border-gold flex items-center justify-center text-gold font-display text-sm">CA</span>
+      <span class="text-white font-display text-lg tracking-wide">Crestwood <span class="text-gold">Academy</span></span>
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#home" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">Home</a></li>
+      <li><a href="#about" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">About</a></li>
+      <li><a href="#programs" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">Programs</a></li>
+      <li><a href="#admissions" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">Admissions</a></li>
+      <li><a href="#news" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">News</a></li>
+      <li><a href="#contact" class="text-sm font-medium text-white/85 hover:text-gold transition-colors">Contact</a></li>
+    </ul>
+    <a href="#admissions" class="hidden md:inline-flex items-center rounded-full bg-gold text-navy text-sm font-semibold px-5 py-2 hover:bg-gold-soft transition-colors">Apply Now</a>
+    <button id="menuBtn" class="md:hidden text-white" aria-label="Toggle menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+  <ul id="mobileMenu" class="md:hidden hidden bg-navy/95 backdrop-blur-xl border-t border-gold/20">
+    <li><a href="#home" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">Home</a></li>
+    <li><a href="#about" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">About</a></li>
+    <li><a href="#programs" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">Programs</a></li>
+    <li><a href="#admissions" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">Admissions</a></li>
+    <li><a href="#news" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">News</a></li>
+    <li><a href="#contact" class="block px-6 py-3 text-white/85 hover:text-gold text-sm font-medium border-b border-white/5">Contact</a></li>
+  </ul>
+</header>
+
+<!-- HERO with real Three.js 3D scene -->
+<section id="home" class="relative min-h-screen w-full overflow-hidden bg-navy navy-grain pt-16">
+  <canvas id="scene-canvas"></canvas>
+  <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/25 to-transparent pointer-events-none"></div>
+  <div id="scene-hint">Drag to orbit · Scroll to zoom · Move mouse to tilt</div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 min-h-[calc(100vh-4rem)] flex flex-col justify-center pointer-events-none">
+    <p class="text-gold font-semibold tracking-[0.2em] text-xs uppercase mb-4 reveal in">Est. 1962 · College Preparatory</p>
+    <h1 class="text-white text-4xl sm:text-5xl lg:text-7xl font-semibold max-w-3xl leading-[1.05] reveal in">Where curiosity <span class="text-gold italic">becomes</span> craft.</h1>
+    <p class="text-white/75 text-lg max-w-xl mt-6 reveal in">Crestwood Academy blends rigorous academics with hands-on studios, labs, and a campus built for students who ask "what if."</p>
+    <div class="flex flex-wrap gap-4 mt-10 reveal in pointer-events-auto">
+      <a href="#admissions" class="rounded-full bg-gold text-navy font-semibold px-7 py-3 hover:bg-gold-soft transition-colors">Start Your Application</a>
+      <a href="#programs" class="rounded-full border border-white/30 text-white font-semibold px-7 py-3 hover:border-gold hover:text-gold transition-colors">Explore Programs</a>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs tracking-widest uppercase animate-bounce">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="bg-paper py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <p class="text-navy/50 font-semibold tracking-[0.2em] text-xs uppercase mb-3">About Crestwood</p>
+      <h2 class="text-3xl lg:text-5xl font-semibold text-navy leading-tight">A campus built around the questions students actually ask.</h2>
+      <div class="gold-rule w-24 my-6"></div>
+      <p class="text-navy/70 leading-relaxed">For over six decades, Crestwood Academy has paired a demanding academic core with studios, workshops, and labs where students test ideas with their hands, not just their notebooks. Small classes mean every student is known, challenged, and pushed toward the college and career path that's actually theirs.</p>
+      <a href="#programs" class="inline-flex mt-8 text-navy font-semibold border-b-2 border-gold pb-1 hover:text-gold transition-colors">See how students spend their day →</a>
+    </div>
+    <div class="grid grid-cols-2 gap-6 reveal">
+      <div class="rounded-2xl bg-navy text-white p-8 border border-gold/20"><div class="text-4xl font-display font-semibold text-gold">8:1</div><div class="text-white/70 text-sm mt-2">Student : Teacher</div></div>
+      <div class="rounded-2xl bg-navy text-white p-8 border border-gold/20"><div class="text-4xl font-display font-semibold text-gold">16</div><div class="text-white/70 text-sm mt-2">Avg. Class Size</div></div>
+      <div class="rounded-2xl bg-navy text-white p-8 border border-gold/20"><div class="text-4xl font-display font-semibold text-gold">94%</div><div class="text-white/70 text-sm mt-2">Colleges students go on to</div></div>
+      <div class="rounded-2xl bg-navy text-white p-8 border border-gold/20"><div class="text-4xl font-display font-semibold text-gold">63</div><div class="text-white/70 text-sm mt-2">Years on campus</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="bg-navy py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-gold font-semibold tracking-[0.2em] text-xs uppercase mb-3">Programs</p>
+      <h2 class="text-3xl lg:text-5xl font-semibold text-white leading-tight">Six paths. One rigorous core.</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🤖</div><h3 class="text-white text-xl font-semibold mb-2">STEM & Robotics</h3><p class="text-white/65 text-sm leading-relaxed">Project-based physics, engineering, and a fully equipped robotics lab open after hours.</p></div>
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🎨</div><h3 class="text-white text-xl font-semibold mb-2">Arts & Design Studio</h3><p class="text-white/65 text-sm leading-relaxed">Painting, ceramics, and digital design taught by working artists, culminating in a senior show.</p></div>
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🗣️</div><h3 class="text-white text-xl font-semibold mb-2">Debate & Humanities</h3><p class="text-white/65 text-sm leading-relaxed">Seminar-style discussion, a nationally ranked debate team, and a student-run literary journal.</p></div>
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🏆</div><h3 class="text-white text-xl font-semibold mb-2">Athletics</h3><p class="text-white/65 text-sm leading-relaxed">14 varsity teams, a new fieldhouse, and a coaching staff that prioritizes development over records.</p></div>
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🎻</div><h3 class="text-white text-xl font-semibold mb-2">Music Conservatory</h3><p class="text-white/65 text-sm leading-relaxed">Private lessons, three ensembles, and a recording studio for original student work.</p></div>
+      <div class="reveal rounded-2xl bg-navy-light border border-gold/15 p-8 hover:border-gold/50 hover:-translate-y-1.5 transition-all"><div class="text-3xl mb-4">🌍</div><h3 class="text-white text-xl font-semibold mb-2">Global Studies</h3><p class="text-white/65 text-sm leading-relaxed">Language immersion and exchange partnerships with schools in 9 countries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="bg-paper py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16 items-start">
+    <div class="reveal">
+      <p class="text-navy/50 font-semibold tracking-[0.2em] text-xs uppercase mb-3">Admissions</p>
+      <h2 class="text-3xl lg:text-5xl font-semibold text-navy leading-tight mb-8">Three steps to Crestwood.</h2>
+      <ol class="space-y-6">
+        <li class="flex gap-5"><span class="font-display text-2xl text-gold-dim shrink-0 w-10">01</span><div><p class="font-semibold text-navy">Submit inquiry</p><p class="text-navy/60 text-sm mt-1">Tell us about your student below.</p></div></li>
+        <li class="flex gap-5"><span class="font-display text-2xl text-gold-dim shrink-0 w-10">02</span><div><p class="font-semibold text-navy">Campus visit</p><p class="text-navy/60 text-sm mt-1">Tour the studios, labs, and fieldhouse.</p></div></li>
+        <li class="flex gap-5"><span class="font-display text-2xl text-gold-dim shrink-0 w-10">03</span><div><p class="font-semibold text-navy">Decision</p><p class="text-navy/60 text-sm mt-1">Rolling admissions, response in 2 weeks.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="flip-scene h-[560px] w-full reveal">
+      <div id="flipCard" class="flip-card">
+        <form id="admForm" class="flip-face rounded-3xl bg-navy border border-gold/25 shadow-gold p-8 lg:p-10 flex flex-col">
+          <h3 class="text-white text-2xl font-semibold mb-1">Request Information</h3>
+          <p class="text-white/60 text-sm mb-8">No commitment — just a starting point.</p>
+          <label class="text-white/70 text-xs uppercase tracking-wide mb-2">Student's full name</label>
+          <input id="admName" required placeholder="Jordan Ade" class="mb-5 rounded-lg bg-navy-light border border-white/15 px-4 py-3 text-white placeholder:text-white/30 focus:border-gold outline-none" />
+          <label class="text-white/70 text-xs uppercase tracking-wide mb-2">Parent / guardian email</label>
+          <input required type="email" placeholder="you@example.com" class="mb-5 rounded-lg bg-navy-light border border-white/15 px-4 py-3 text-white placeholder:text-white/30 focus:border-gold outline-none" />
+          <label class="text-white/70 text-xs uppercase tracking-wide mb-2">Grade applying for</label>
+          <select required class="mb-8 rounded-lg bg-navy-light border border-white/15 px-4 py-3 text-white focus:border-gold outline-none">
+            <option value="" disabled selected>Select a grade</option>
+            <option>9th Grade</option><option>10th Grade</option><option>11th Grade</option><option>12th Grade</option>
+          </select>
+          <button type="submit" class="mt-auto rounded-full bg-gold text-navy font-semibold py-3 hover:bg-gold-soft transition-colors">Submit Inquiry</button>
+        </form>
+
+        <div class="flip-face flip-back rounded-3xl bg-navy border border-gold/25 shadow-gold p-8 lg:p-10 flex flex-col items-center justify-center text-center">
+          <div class="h-16 w-16 rounded-full border-2 border-gold flex items-center justify-center text-gold text-2xl mb-6">✓</div>
+          <h3 class="text-white text-2xl font-semibold mb-2">Inquiry received</h3>
+          <p id="confirmText" class="text-white/65 text-sm max-w-xs">Thank you. An admissions counselor will reach out within two business days.</p>
+          <button id="resetForm" class="mt-8 text-gold text-sm font-semibold border-b border-gold/50 hover:border-gold">Submit another inquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="bg-white py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-16 reveal">
+      <div><p class="text-navy/50 font-semibold tracking-[0.2em] text-xs uppercase mb-3">News</p><h2 class="text-3xl lg:text-5xl font-semibold text-navy leading-tight">From around campus.</h2></div>
+      <a href="#" class="text-navy font-semibold border-b-2 border-gold pb-1 hover:text-gold transition-colors">View all news →</a>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <article class="reveal group cursor-pointer"><div class="aspect-[4/3] rounded-2xl bg-navy mb-5 overflow-hidden relative navy-grain"><div class="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wide text-gold bg-navy/80 px-3 py-1 rounded-full">Robotics</div></div><p class="text-navy/50 text-xs mb-2">Jul 14, 2026</p><h3 class="text-navy font-semibold text-lg leading-snug group-hover:text-gold-dim transition-colors">Crestwood team places 2nd at Regional Robotics Championship</h3></article>
+      <article class="reveal group cursor-pointer"><div class="aspect-[4/3] rounded-2xl bg-navy mb-5 overflow-hidden relative navy-grain"><div class="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wide text-gold bg-navy/80 px-3 py-1 rounded-full">Arts</div></div><p class="text-navy/50 text-xs mb-2">Jul 2, 2026</p><h3 class="text-navy font-semibold text-lg leading-snug group-hover:text-gold-dim transition-colors">Senior show 'Threshold' opens in the Whitfield Gallery</h3></article>
+      <article class="reveal group cursor-pointer"><div class="aspect-[4/3] rounded-2xl bg-navy mb-5 overflow-hidden relative navy-grain"><div class="absolute top-4 left-4 text-xs font-semibold uppercase tracking-wide text-gold bg-navy/80 px-3 py-1 rounded-full">Campus</div></div><p class="text-navy/50 text-xs mb-2">Jun 20, 2026</p><h3 class="text-navy font-semibold text-lg leading-snug group-hover:text-gold-dim transition-colors">New fieldhouse breaks ground, opening fall 2027</h3></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-navy py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-16">
+    <div class="reveal">
+      <p class="text-gold font-semibold tracking-[0.2em] text-xs uppercase mb-3">Contact</p>
+      <h2 class="text-3xl lg:text-5xl font-semibold text-white leading-tight mb-8">Come see it for yourself.</h2>
+      <dl class="space-y-6 text-white/75">
+        <div><dt class="text-gold text-xs uppercase tracking-wide mb-1">Address</dt><dd>142 Ridgeway Lane, Lekki, Lagos</dd></div>
+        <div><dt class="text-gold text-xs uppercase tracking-wide mb-1">Phone</dt><dd>+234 800 555 0142</dd></div>
+        <div><dt class="text-gold text-xs uppercase tracking-wide mb-1">Admissions email</dt><dd>admissions@crestwoodacademy.edu</dd></div>
+      </dl>
+    </div>
+    <form class="reveal bg-navy-light rounded-3xl border border-gold/15 p-8 lg:p-10" onsubmit="event.preventDefault(); alert('Wire this up to your backend or a form service.');">
+      <label class="text-white/70 text-xs uppercase tracking-wide mb-2 block">Name</label>
+      <input class="mb-5 w-full rounded-lg bg-navy border border-white/15 px-4 py-3 text-white placeholder:text-white/30 focus:border-gold outline-none" placeholder="Your name" />
+      <label class="text-white/70 text-xs uppercase tracking-wide mb-2 block">Message</label>
+      <textarea rows="5" class="mb-6 w-full rounded-lg bg-navy border border-white/15 px-4 py-3 text-white placeholder:text-white/30 focus:border-gold outline-none resize-none" placeholder="How can we help?"></textarea>
+      <button type="submit" class="w-full rounded-full bg-gold text-navy font-semibold py-3 hover:bg-gold-soft transition-colors">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="bg-navy-deep border-t border-gold/10 py-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-white/50 text-sm">© 2026 Crestwood Academy. All rights reserved.</p>
+    <div class="flex gap-6 text-white/50 text-sm">
+      <a href="#home" class="hover:text-gold transition-colors">Home</a>
+      <a href="#programs" class="hover:text-gold transition-colors">Programs</a>
+      <a href="#admissions" class="hover:text-gold transition-colors">Admissions</a>
+      <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Three.js from CDN, no build step / no npm install needed -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+  // ---------- UI: navbar, mobile menu, scroll reveal ----------
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 24) nav.classList.add('nav-glass', 'shadow-gold', 'border-gold/20');
+    else nav.classList.remove('nav-glass', 'shadow-gold', 'border-gold/20');
+  });
+
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- 3D flip admissions form ----------
+  const flipCard = document.getElementById('flipCard');
+  const admForm = document.getElementById('admForm');
+  const confirmText = document.getElementById('confirmText');
+  admForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('admName').value;
+    confirmText.textContent = name
+      ? `Thank you, ${name.split(' ')[0]}'s family. An admissions counselor will reach out within two business days.`
+      : `Thank you. An admissions counselor will reach out within two business days.`;
+    flipCard.classList.add('flipped');
+  });
+  document.getElementById('resetForm').addEventListener('click', () => {
+    flipCard.classList.remove('flipped');
+    admForm.reset();
+  });
+
+  // ---------- Three.js 3D hero scene ----------
+  const canvas = document.getElementById('scene-canvas');
+  const heroSection = document.getElementById('home');
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0A2342, 0.045);
+
+  const camera = new THREE.PerspectiveCamera(
+    45, heroSection.clientWidth / heroSection.clientHeight, 0.1, 100
+  );
+  camera.position.set(0, 1.2, 9);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(heroSection.clientWidth, heroSection.clientHeight);
+
+  // lighting: navy ambient + gold rim light
+  scene.add(new THREE.AmbientLight(0x2a4d7a, 1.1));
+  const goldLight = new THREE.PointLight(0xFFD700, 2.2, 30);
+  goldLight.position.set(4, 5, 6);
+  scene.add(goldLight);
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+  fillLight.position.set(-5, 3, -4);
+  scene.add(fillLight);
+
+  // OrbitControls — drag to orbit, scroll to zoom, damped
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.minDistance = 5;
+  controls.maxDistance = 16;
+  controls.maxPolarAngle = Math.PI * 0.75;
+  controls.minPolarAngle = Math.PI * 0.15;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.6;
+  controls.target.set(0, 0.4, 0);
+
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xFFD700, metalness: 0.6, roughness: 0.3 });
+  const navyMat = new THREE.MeshStandardMaterial({ color: 0x16345E, metalness: 0.3, roughness: 0.5 });
+  const whiteMat = new THREE.MeshStandardMaterial({ color: 0xF7F5EF, metalness: 0.1, roughness: 0.6 });
+
+  const floaters = []; // { mesh, baseY, speed, offset }
+
+  function makeBook(x, y, z, scale) {
+    const g = new THREE.Group();
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.14, 0.85), navyMat);
+    const pages = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.1, 0.78), whiteMat);
+    pages.position.y = 0.02;
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.16, 0.85), goldMat);
+    spine.position.x = -0.55;
+    g.add(cover, pages, spine);
+    g.position.set(x, y, z);
+    g.scale.setScalar(scale);
+    g.rotation.set(0.3, 0.6, 0.1);
+    return g;
+  }
+
+  function makePencil(x, y, z, scale) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.4, 8), goldMat);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 8), navyMat);
+    tip.position.y = 0.84;
+    const eraser = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.14, 8), whiteMat);
+    eraser.position.y = -0.77;
+    g.add(body, tip, eraser);
+    g.position.set(x, y, z);
+    g.scale.setScalar(scale);
+    g.rotation.set(0, 0, 0.9);
+    return g;
+  }
+
+  function makeCap(x, y, z, scale) {
+    const g = new THREE.Group();
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.06, 1.3), navyMat);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16, 0, Math.PI * 2, 0, Math.PI / 2), navyMat);
+    dome.position.y = -0.35;
+    const button = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), goldMat);
+    button.position.y = 0.05;
+    const tasselCord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.55, 6), goldMat);
+    tasselCord.position.set(0.5, -0.25, 0);
+    tasselCord.rotation.z = 0.3;
+    const tasselEnd = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), goldMat);
+    tasselEnd.position.set(0.66, -0.5, 0);
+    g.add(board, dome, button, tasselCord, tasselEnd);
+    g.position.set(x, y, z);
+    g.scale.setScalar(scale);
+    g.rotation.set(0.2, 0.4, 0);
+    return g;
+  }
+
+  [
+    makeBook(-2.6, 0.6, 0.4, 1.1),
+    makePencil(2.4, 1.3, -0.6, 1.0),
+    makeCap(0.2, -0.3, 1.6, 1.2),
+    makeBook(2.8, -1.0, -1.2, 0.75),
+    makePencil(-2.2, -1.4, 0.8, 0.7),
+  ].forEach((mesh, i) => {
+    scene.add(mesh);
+    floaters.push({
+      mesh,
+      baseY: mesh.position.y,
+      baseRotY: mesh.rotation.y,
+      speed: 0.6 + i * 0.15,
+      offset: i * 1.3,
+    });
+  });
+
+  // mouse-reactive tilt (separate from OrbitControls drag)
+  const mouse = { x: 0, y: 0 };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+  });
+  window.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
+    mouse.x = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+    mouse.y = (e.touches[0].clientY / window.innerHeight) * 2 - 1;
+  }, { passive: true });
+
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = clock.getElapsedTime();
+
+    floaters.forEach((f) => {
+      f.mesh.position.y = f.baseY + Math.sin(t * f.speed + f.offset) * 0.25;
+      f.mesh.rotation.y = f.baseRotY + t * 0.25 + mouse.x * 0.4;
+      f.mesh.rotation.x += (mouse.y * 0.15 - f.mesh.rotation.x * 0.02) * 0.02;
+    });
+
+    goldLight.position.x = 4 + mouse.x * 2;
+    goldLight.position.y = 5 + mouse.y * 1.5;
+
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  function onResize() {
+    const w = heroSection.clientWidth;
+    const h = heroSection.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skyview College — Added Sections Mockup</title>
+<style>
+  :root{
+    --ink:#0d1520;
+    --panel:#131e2c;
+    --panel-2:#182739;
+    --line:rgba(255,255,255,0.08);
+    --text:#eef2f7;
+    --muted:#8fa1b8;
+    --blue:#2f6fed;
+    --blue-deep:#1c4fc0;
+    --gold:#f0b23c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Segoe UI', Inter, Arial, sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.serif{
+    font-family:Georgia,'Times New Roman',serif;
+  }
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+  .note{
+    background:var(--gold); color:#1a1200; font-weight:700; text-align:center;
+    padding:8px; font-size:13px; letter-spacing:.3px;
+  }
+
+  /* STATS */
+  .stats{
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:52px 0;
+  }
+  .stats .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .stat{ text-align:center; padding:0 12px; }
+  .stat b{
+    display:block; font-size:44px; color:var(--blue); font-family:Georgia,serif;
+    letter-spacing:-1px;
+  }
+  .stat span{ color:var(--muted); font-size:13.5px; text-transform:uppercase; letter-spacing:1px; }
+
+  /* ADMISSIONS */
+  .admissions{ padding:90px 0; }
+  .eyebrow{
+    color:var(--gold); font-size:13px; letter-spacing:2px; text-transform:uppercase;
+    font-weight:600; margin-bottom:12px; display:block;
+  }
+  .admissions h2{ font-size:38px; max-width:620px; margin-bottom:14px; }
+  .admissions > .wrap > p{ color:var(--muted); max-width:560px; margin-bottom:56px; font-size:16px; }
+
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;
+  }
+  .steps::before{
+    content:""; position:absolute; top:23px; left:12%; right:12%; height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
+  }
+  .step{ position:relative; padding-right:20px; }
+  .step .num{
+    width:46px; height:46px; border-radius:50%; background:var(--blue);
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+    font-family:Georgia,serif; font-size:18px; margin-bottom:22px; position:relative; z-index:2;
+  }
+  .step h3{ font-size:18px; margin-bottom:8px; }
+  .step p{ color:var(--muted); font-size:14.5px; }
+
+  .admit-cta{
+    margin-top:56px; display:flex; align-items:center; justify-content:space-between;
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:26px 32px;
+    flex-wrap:wrap; gap:16px;
+  }
+  .admit-cta p{ font-size:15px; color:var(--text); }
+  .admit-cta p b{ color:var(--gold); }
+  .btn{
+    background:var(--blue); color:#fff; border:none; padding:14px 26px; border-radius:6px;
+    font-weight:700; font-size:14px; letter-spacing:.3px; cursor:pointer; white-space:nowrap;
+  }
+  .btn.ghost{ background:transparent; border:1px solid var(--line); color:var(--text); }
+
+  /* TESTIMONIALS */
+  .testimonials{ background:var(--panel); padding:90px 0; border-top:1px solid var(--line); }
+  .t-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+  .t-card{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:28px;
+  }
+  .t-card .quote{ font-size:15px; color:#dbe4f0; margin-bottom:20px; }
+  .t-card .who{ display:flex; align-items:center; gap:12px; }
+  .avatar{
+    width:40px; height:40px; border-radius:50%; background:var(--blue-deep);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px;
+  }
+  .who b{ font-size:14px; display:block; }
+  .who span{ font-size:12.5px; color:var(--muted); }
+
+  /* GALLERY PREVIEW */
+  .gallery{ padding:90px 0; }
+  .g-head{ display:flex; align-items:end; justify-content:space-between; margin-bottom:32px; flex-wrap:wrap; gap:12px;}
+  .g-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr; grid-template-rows:200px 200px; gap:14px;
+  }
+  .g-item{
+    border-radius:10px; background:linear-gradient(135deg,#1c2b3f,#101a26);
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    color:var(--muted); font-size:13px; text-align:center;
+  }
+  .g-item.tall{ grid-row:span 2; }
+
+  /* FOOTER */
+  footer{ background:#0a1119; border-top:1px solid var(--line); padding:64px 0 28px; }
+  .f-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:36px; margin-bottom:48px; }
+  .f-col h4{ font-size:14px; margin-bottom:16px; color:var(--text); }
+  .f-col p, .f-col a{
+    display:block; color:var(--muted); font-size:14px; text-decoration:none; margin-bottom:10px;
+  }
+  .f-brand{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .f-logo{ width:34px; height:34px; border-radius:50%; background:var(--blue); }
+  .f-brand b{ font-family:Georgia,serif; font-size:17px; }
+  .bottom-bar{
+    border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between;
+    color:var(--muted); font-size:13px; flex-wrap:wrap; gap:10px;
+  }
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed; bottom:28px; right:28px; width:56px; height:56px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(0,0,0,.4);
+    cursor:pointer; z-index:50;
+  }
+  .wa-float svg{ width:28px; height:28px; fill:#fff; }
+
+  @media (max-width:900px){
+    .stats .wrap{ grid-template-columns:repeat(2,1fr); gap:32px 20px; }
+    .steps{ grid-template-columns:1fr; gap:32px; }
+    .steps::before{ display:none; }
+    .t-grid{ grid-template-columns:1fr; }
+    .f-grid{ grid-template-columns:1fr 1fr; }
+    .g-grid{ grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .g-item.tall{ grid-row:auto; grid-column:span 2; height:180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="note">MOCKUP — sections to add below your existing hero (not the final hero itself)</div>
+
+<!-- STATS BAR -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b>28+</b><span>Years of Excellence</span></div>
+    <div class="stat"><b>1,200</b><span>Students Enrolled</span></div>
+    <div class="stat"><b>96%</b><span>WAEC Pass Rate</span></div>
+    <div class="stat"><b>1:15</b><span>Teacher–Student Ratio</span></div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="admissions">
+  <div class="wrap">
+    <span class="eyebrow">Admission 2026 / 2027</span>
+    <h2>Four steps from application to your first day on campus</h2>
+    <p>We keep the process short on paperwork and clear on timing, so families know exactly where they stand at every stage.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Submit form</h3>
+        <p>Complete the online application and upload your ward's last school report.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Entrance test</h3>
+        <p>Sit for the placement assessment in English, Mathematics and General Knowledge.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Interview</h3>
+        <p>A short, informal conversation with the student and a parent or guardian.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Admission letter</h3>
+        <p>Successful candidates receive an offer and fee schedule within 5 working days.</p>
+      </div>
+    </div>
+
+    <div class="admit-cta">
+      <p>Applications for the <b>2026/2027 session</b> close August 30. Early applicants get priority placement.</p>
+      <div style="display:flex; gap:12px;">
+        <button class="btn ghost">Download prospectus</button>
+        <button class="btn">Start application</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="wrap">
+    <span class="eyebrow">What families say</span>
+    <h2>Trusted by parents across the state</h2>
+    <div class="t-grid">
+      <div class="t-card">
+        <p class="quote">"My son's confidence changed within a term. The teachers actually know each child by name."</p>
+        <div class="who"><div class="avatar">A.O</div><div><b>Mrs. Adaeze O.</b><span>Parent, SS2 student</span></div></div>
+      </div>
+      <div class="t-card">
+        <p class="quote">"Best WAEC results in our area for three years running. That's why we chose Skyview for both our kids."</p>
+        <div class="who"><div class="avatar">T.B</div><div><b>Mr. Tunde B.</b><span>Parent, JSS3 & SS1</span></div></div>
+      </div>
+      <div class="t-card">
+        <p class="quote">"The science labs are properly equipped, not just for show. My daughter finally enjoys physics."</p>
+        <div class="who"><div class="avatar">F.K</div><div><b>Mrs. Fatima K.</b><span>Parent, SS1 student</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PREVIEW -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="g-head">
+      <div>
+        <span class="eyebrow">Around campus</span>
+        <h2>A closer look at daily life at Skyview</h2>
+      </div>
+      <button class="btn ghost">View full gallery</button>
+    </div>
+    <div class="g-grid">
+      <div class="g-item tall">Assembly hall photo</div>
+      <div class="g-item">Science lab photo</div>
+      <div class="g-item">Sports field photo</div>
+      <div class="g-item">Library photo</div>
+      <div class="g-item">Graduation day photo</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col">
+        <div class="f-brand"><div class="f-logo"></div><b>Skyview College</b></div>
+        <p>Read. Learn. Impact. A prestigious college shaping Nigeria's next generation of leaders since 1998.</p>
+      </div>
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Admission</a>
+        <a href="#">Gallery</a>
+      </div>
+      <div class="f-col">
+        <h4>Contact</h4>
+        <p>12 Independence Way, Enugu</p>
+        <p>+234 800 000 0000</p>
+        <p>info@skyviewcollege.edu.ng</p>
+      </div>
+      <div class="f-col">
+        <h4>Affiliations</h4>
+        <p>WAEC Registered Centre</p>
+        <p>NECO Approved</p>
+        <p>Ministry of Education Licensed</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© 2026 Skyview College. All rights reserved.</span>
+      <span>Privacy Policy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<div class="wa-float" title="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.15L2 22l5.09-1.53a9.9 9.9 0 0 0 4.95 1.34h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.05h-.01a8.1 8.1 0 0 1-4.14-1.13l-.3-.18-3.02.91.91-2.94-.19-.3a8.14 8.14 0 0 1-1.24-4.33c0-4.5 3.66-8.16 8.17-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.78c0 4.5-3.67 8.16-8.17 8.16z"/></svg>
+</div>
+
+</body>
+</html>
