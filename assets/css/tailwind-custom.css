@@ -1,0 +1,122 @@
+:root {
+  --color-navy: #0A0F33;
+  --color-navy-mid: #141C4D;
+  --color-red: #E5161F;
+  --color-sky: #00BFF3;
+  --color-royal: #1F63D1;
+  --color-ice: #F1F8FF;
+  --color-pink: #FFE9EA;
+  --color-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Navbar Scroll & Mobile Toggle States (driven by home.js) */
+.site-header.is-shrunk .nav-shell {
+  max-width: 980px;
+  padding: 6px 8px 6px 16px;
+}
+
+.site-header.nav-open .site-nav {
+  display: flex;
+}
+
+.site-header.nav-open .nav-toggle span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.site-header.nav-open .nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+.site-header.nav-open .nav-toggle span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Button Arrow Slide */
+.btn-arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .btn-arrow,
+a:hover > .btn-arrow,
+button:hover > .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* GSAP Headline Word Mask */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-inner {
+  display: inline-block;
+}
+
+/* Marquee Animations */
+.motto-track {
+  display: flex;
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation: mottoDrift 22s linear infinite;
+}
+
+@keyframes mottoDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.gallery-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: galleryDrift 34s linear infinite;
+}
+
+.gallery-marquee:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+@keyframes galleryDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* FAQ Icon */
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background-color: var(--color-navy);
+  transform: translate(-50%, -50%);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.faq-row.is-open .faq-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .motto-track,
+  .gallery-track { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

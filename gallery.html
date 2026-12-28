@@ -1,205 +1,177 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Explore the vibrant moments, events, and school life at Skye-View College.">
-    <meta property="og:title" content="Gallery | Skye-View College">
-    <meta property="og:description" content="Explore the vibrant moments, events, and school life at Skye-View College.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://skye-view-college.netlify.app/Gallery.html">
-    <meta property="og:image" content="svc-removebg-preview.png">
-    <meta property="og:image:alt" content="Skye-View College logo">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gallery | Skye-View College">
-    <meta name="twitter:description" content="Explore the vibrant moments, events, and school life at Skye-View College.">
-    <meta name="twitter:image" content="svc-removebg-preview.png">
-    <title>Gallery | Skye-View</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">    <link rel="icon" type="image/png" href="svc-removebg-preview.png">
-    <link rel="apple-touch-icon" href="svc-removebg-preview.png">    <link rel="shortcut icon" href="svc-removebg-preview.png" type="image/x-icon">
-    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Skye-View College</title>
+  <meta name="description" content="Explore moments from graduation, interhouse sports, cultural day, and laboratory learning at Skye-View College.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/tailwind-custom.css">
+  <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
 </head>
-<body>
-   <header>
-      <img src="svc-removebg-preview.png" alt="Skye-View Logo">
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+<body class="font-sans bg-white text-navy antialiased">
+  <header class="site-header fixed top-4 left-0 right-0 z-50 px-4 pointer-events-none" id="siteHeader">
+    <div class="nav-shell pointer-events-auto max-w-[1160px] mx-auto bg-white border border-navy/10 rounded-full py-2.5 px-3 pl-6 flex items-center justify-between gap-4 transition-all duration-300">
+      <a class="inline-flex items-center gap-2.5 shrink-0" href="index.html">
+        <img class="w-9 h-9 object-contain" src="assets/images/brand/logo.png" alt="Skye-View College crest" width="40" height="40">
+        <span class="font-display text-[1.0625rem] font-extrabold text-navy tracking-tight">Skye-View College</span>
+      </a>
+      <button class="nav-toggle inline-flex lg:hidden w-10 h-10 rounded-full border border-navy/15 bg-ice flex-col items-center justify-center gap-1.5" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span class="w-4 h-0.5 bg-navy transition-all"></span><span class="w-4 h-0.5 bg-navy transition-all"></span><span class="w-4 h-0.5 bg-navy transition-all"></span>
       </button>
-      <nav>
-          <ul>
-              <li class="nav-list"><a href="Index.html">Home</a></li>
-              <li class="nav-list about-nav about">
-                  About <ion-icon name="caret-down-outline" class="down_icon"></ion-icon>
-                  <div class="sub_about" aria-label="About submenu">
-                      <a class="sub_about-li" href="History.html">History</a>
-                      <a class="sub_about-li" href="Mission&Vision.html">Mission, Vission and Values</a>
-                      <a class="sub_about-li" href="boards.html">Board Of Directors</a>
-                      <a class="sub_about-li" href="">Principal Welcome Speech</a>
-                      <a class="sub_about-li" href="Partnership.html">Partnership & Affiliations</a>
-                  </div>
-              </li>
-              <li class="nav-list"><a href="Admission.html">Admission</a></li>
-              <li class="nav-list"><a href="Gallery.html">Gallery</a></li>
-              <li class="nav-list"><a href="Index.html#contact">Contact</a></li>
-              <li class="nav-list cta"><a href="#apply">Apply Now!</a></li>
-          </ul>
+      <nav class="site-nav hidden lg:flex absolute lg:static top-[calc(100%+8px)] left-4 right-4 bg-white lg:bg-transparent border lg:border-0 border-navy/15 rounded-3xl p-6 lg:p-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" id="primaryNav" aria-label="Primary navigation">
+        <ul class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="index.html">Home</a></li>
+          <li class="relative group">
+            <button class="text-[0.9375rem] font-semibold text-navy hover:text-royal inline-flex items-center gap-1.5 transition-colors" type="button" aria-expanded="false">About
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lg:absolute lg:top-[calc(100%+12px)] lg:left-0 lg:min-w-[220px] bg-white lg:border lg:border-navy/15 rounded-2xl lg:p-3 flex flex-col gap-1.5 pt-2 pl-4 lg:opacity-0 lg:invisible lg:group-hover:opacity-100 lg:group-hover:visible lg:group-focus-within:opacity-100 lg:group-focus-within:visible transition-all" role="menu">
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="history.html" role="menuitem">History</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="mission-vision.html" role="menuitem">Mission, Vision &amp; Values</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="boards.html" role="menuitem">Board of Directors</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="partnership.html" role="menuitem">Partnership &amp; Affiliations</a>
+            </div>
+          </li>
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="admission.html">Admission</a></li>
+          <li><a class="text-[0.9375rem] font-semibold text-royal transition-colors" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="index.html#contact">Contact</a></li>
+        </ul>
+        <a class="group inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-brandred hover:bg-brandred-hover text-white text-sm font-bold transition-colors whitespace-nowrap" href="admission.html"><span>Apply Now</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </nav>
-   </header>
+    </div>
+  </header>
 
-   <main>
-    <section class="gallery-hero">
-      <div class="gallery-hero-content">
-        <p class="eyebrow">Our moments</p>
-        <h1>School life in focus</h1>
-        <p>From graduation and sports to classroom learning and cultural celebrations, these moments reflect the vibrant life and values we nurture at Skye-View.</p>
+  <main>
+    <section class="bg-ice pt-36 pb-16" aria-labelledby="gallery-hero-heading">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <h1 class="font-display font-extrabold text-[clamp(2.375rem,5.5vw,4.5rem)] leading-[1.04] tracking-tight max-w-[15ch] text-navy" id="gallery-hero-heading" data-split-words>School life in focus</h1>
+        <p class="mt-4 max-w-[54ch] text-[1.0625rem] text-inkmuted">From graduation and sports to classroom learning and cultural celebrations, these moments reflect the vibrant life and values we nurture at Skye-View College.</p>
       </div>
     </section>
 
-    <section class="gallery-section">
-      <div class="section-heading">
-        <h3>Highlights</h3>
-        <h2>Explore our gallery</h2>
-      </div>
+    <section class="py-20 bg-white" aria-labelledby="explore-heading">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <div class="max-w-[680px] mb-10">
+          <h2 class="font-display font-extrabold text-[clamp(2rem,4vw,3rem)] leading-[1.04] tracking-tight text-navy" id="explore-heading">Explore our gallery</h2>
+          <p class="mt-4 text-inkmuted">Click any photograph to view it in full size.</p>
+        </div>
 
-      <div class="gallery-grid">
-        <figure class="gallery-item large">
-          <img src="grad.jpeg" alt="Graduation celebration">
-          <figcaption>Graduation Ceremony</figcaption>
-        </figure>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/gallery/graduation-ceremony.jpeg" data-lightbox-caption="Graduation Ceremony">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/graduation-ceremony.jpeg" alt="Graduation celebration">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Graduation Ceremony</span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="Interhouse-sport.jpeg" alt="Interhouse sports">
-          <figcaption>Interhouse Sports</figcaption>
-        </figure>
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/gallery/interhouse-sports.jpeg" data-lightbox-caption="Interhouse Sports">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/interhouse-sports.jpeg" alt="Interhouse sports">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Interhouse Sports</span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="Excursion.png" alt="Excursion day">
-          <figcaption>Excursion Day</figcaption>
-        </figure>
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/brand/hero-background.png" data-lightbox-caption="Campus Life">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/brand/hero-background.png" alt="Campus life">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Campus </span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="Cultural-Day.png" alt="Cultural day celebration">
-          <figcaption>Cultural Day</figcaption>
-        </figure>
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/leadership/principal-portrait.jpg" data-lightbox-caption="Skye-View Principal">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/leadership/principal-portrait.jpg" alt="Skye-View Principal">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Skye-View Principal</span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="background.png" alt="Campus life">
-          <figcaption>Campus Life</figcaption>
-        </figure>
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/gallery/science-laboratory.jpg" data-lightbox-caption="Skye-View Laboratory">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/science-laboratory.jpg" alt="Skye-View Laboratory">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Skye-View Laboratory</span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="hr (2).jpg" alt="Campus life">
-          <figcaption>Skye-View Principal</figcaption>
-        </figure>
+          <button class="group bg-ice rounded-3xl p-2.5 pb-4 text-left overflow-hidden" type="button" data-stagger data-lightbox-src="assets/images/gallery/campus-event-01.jpeg" data-lightbox-caption="Student Activities">
+            <img class="w-full h-[260px] object-cover rounded-2xl transition-transform duration-300 group-hover:scale-[1.03]" src="assets/images/gallery/campus-event-01.jpeg" alt="Student activities">
+            <span class="block mt-3 px-2 font-display font-bold text-navy">Student Activities</span>
+          </button>
 
-        <figure class="gallery-item">
-          <img src="hr (2).jpg" alt="Campus life">
-          <figcaption>Skye-View Principal</figcaption>
-        </figure>
-
-        <figure class="gallery-item">
-          <img src="laboratory.jfif" alt="Campus life">
-          <figcaption>Skye-View Laboratory</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <section class="gallery-cta">
-      <div class="cta-box">
-        <h3>Experience the Skye-View spirit</h3>
-        <p>Our school is shaped by excellence, discipline, creativity, and a strong sense of community.</p>
-        <a href="Admission.html" class="primary-btn">Apply for admission</a>
+    <div class="lightbox fixed inset-0 z-[2000] flex items-center justify-center p-6" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+      <div class="absolute inset-0 bg-navy/85" data-lightbox-close></div>
+      <figure class="relative z-[1] bg-white rounded-3xl p-4 max-w-[820px] w-full">
+        <button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-navy text-white text-2xl leading-none" type="button" aria-label="Close image preview" data-lightbox-close>&times;</button>
+        <img class="w-full max-h-[75vh] object-contain rounded-2xl" id="lightboxImg" src="" alt="">
+        <figcaption class="mt-4 font-display font-bold text-navy" id="lightboxCaption"></figcaption>
+      </figure>
+    </div>
+
+    <section class="py-20 bg-white">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <div class="bg-navy text-white rounded-[32px] p-8 lg:p-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <h2 class="font-display font-extrabold text-[clamp(2rem,4vw,3.25rem)] leading-[1.04]">Experience the Skye-View spirit</h2>
+            <p class="mt-4 max-w-[52ch] text-white/80">Our school is shaped by discipline, creativity, and a strong sense of community.</p>
+          </div>
+          <a class="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brandred hover:bg-brandred-hover text-white text-[0.9375rem] font-bold transition-colors whitespace-nowrap" href="admission.html"><span>Apply for Admission</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
       </div>
     </section>
-   </main>
+  </main>
 
-   <footer>
-     <div class="footer_grid">
-       <div class="skye-view_p">
-         <h3 class="footer_h3">Skye-View</h3>
-         <p>Skye-View College offers a vibrant learning environment where students can grow academically and personally.</p>
-         <div class="icons">
-           <ion-icon name="logo-facebook"></ion-icon>
-           <ion-icon name="logo-instagram"></ion-icon>
-           <ion-icon name="logo-whatsapp"></ion-icon>
-           <ion-icon name="logo-x"></ion-icon>
-         </div>
-       </div>
-       <div class="quick_links">
-         <h3 class="footer_h3">Quick Links</h3>
-         <li><a href="History.html">History</a></li>
-         <li><a href="Mission&Vision.html">Mission & Vision</a></li>
-         <li><a href="boards.html">Board</a></li>
-         <li><a href="Admission.html">Admission</a></li>
-       </div>
-       <div class="contact_us" id="contact">
-         <h3 class="footer_h3">Contact Us</h3>
-         <p><ion-icon name="mail"></ion-icon> info@skye-view.com</p>
-         <p><ion-icon name="call"></ion-icon> +234 813 456 7890</p>
-         <p><ion-icon name="location"></ion-icon> 14, Adeokun Street Oworonshoki Lagos</p>
-       </div>
-     </div>
-     <div class="footer-credit">
-       <p>Developed by TechTitan Abdullah Balogun</p>
-     </div>
-   </footer>
+  <footer class="bg-navy text-white pt-20 pb-8">
+    <div class="max-w-[1240px] mx-auto px-4">
+      <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-6 pb-12 border-b border-white/15">
+        <a class="inline-flex items-center gap-4" href="index.html">
+          <img class="bg-white rounded-xl p-1" src="assets/images/brand/logo.png" alt="Skye-View College crest" width="52" height="52">
+          <div>
+            <strong class="block font-display text-2xl">Skye-View College</strong>
+            <span class="text-sm text-skybrand">Knowledge is Light &middot; Read &middot; Learn &middot; Impact</span>
+          </div>
+        </a>
+        <p class="max-w-[52ch] text-white/75">Skye-View College offers a vibrant learning environment where students can grow academically and personally.</p>
+      </div>
+      <div class="py-12 grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-white/15">
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">About School</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li><a class="hover:text-white transition-colors" href="history.html">History</a></li>
+            <li><a class="hover:text-white transition-colors" href="mission-vision.html">Mission, Vision &amp; Values</a></li>
+            <li><a class="hover:text-white transition-colors" href="boards.html">Board of Directors</a></li>
+            <li><a class="hover:text-white transition-colors" href="partnership.html">Partnership &amp; Affiliations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">Admissions &amp; Campus</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li><a class="hover:text-white transition-colors" href="admission.html">Apply for 2026/2027</a></li>
+            <li><a class="hover:text-white transition-colors" href="admission.html#requirements">Admission Requirements</a></li>
+            <li><a class="hover:text-white transition-colors" href="gallery.html">School Gallery</a></li>
+            <li><a class="hover:text-white transition-colors" href="index.html#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">Reach Us</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li>14, Adeokun Street, Oworonshoki, Lagos</li>
+            <li><a class="hover:text-white transition-colors" href="tel:+2348134567890">+234 813 456 7890</a></li>
+            <li><a class="hover:text-white transition-colors" href="mailto:info@skye-view.com">info@skye-view.com</a></li>
+            <li>Mon – Fri: 7:00am – 4:00pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-wrap justify-between gap-4 text-xs text-white/70">
+        <span>&copy; 2026 Skye-View College. All rights reserved.</span>
+        <span>Developed by TechTitan Abdullah Balogun</span>
+      </div>
+    </div>
+  </footer>
 
-   <script>
-     const header = document.querySelector('header');
-     const navToggle = document.querySelector('.nav-toggle');
-
-     if (header && navToggle) {
-       navToggle.addEventListener('click', () => {
-         const isOpen = header.classList.toggle('nav-open');
-         navToggle.classList.toggle('is-open', isOpen);
-         navToggle.setAttribute('aria-expanded', String(isOpen));
-       });
-
-       header.querySelectorAll('a').forEach((link) => {
-         link.addEventListener('click', () => {
-           header.classList.remove('nav-open');
-           navToggle.classList.remove('is-open');
-           navToggle.setAttribute('aria-expanded', 'false');
-         });
-       });
-     }
-   </script>
-<script>
-(() => {
-  const selectors = 'main section, main .container, main .value-card, main .review, main .gallery-item, main .place-card, main .history_hero_card, main .feature, main .team-card, main .about_content, main .contact_form, main .faq-item, footer .footer_grid, footer .quick_links, footer .contact_us';
-  const revealItems = document.querySelectorAll(selectors);
-
-  if (!('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('reveal', 'is-visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-
-  revealItems.forEach((el) => {
-    if (!el.closest('.modal')) {
-      el.classList.add('reveal');
-      observer.observe(el);
-    }
-  });
-})();
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
-

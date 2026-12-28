@@ -1,4 +1,4 @@
-*{
+﻿*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -170,7 +170,7 @@ header.scrolled .down_icon {
 .m1v,
 .board_members {
     position: relative;
-    background-image: linear-gradient(135deg, rgba(8, 26, 62, 0.8), rgba(15, 23, 42, 0.72)), url('background.png');
+    background-image: linear-gradient(135deg, rgba(8, 26, 62, 0.8), rgba(15, 23, 42, 0.72)), url('../images/brand/hero-background.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1764,7 +1764,7 @@ color: var(--secondary);
 
 .admission-hero,
 .gallery-hero {
-    background-image: linear-gradient(rgba(8, 26, 62, 0.72), rgba(15, 23, 42, 0.68)), url('background.png');
+    background-image: linear-gradient(rgba(8, 26, 62, 0.72), rgba(15, 23, 42, 0.68)), url('../images/brand/hero-background.png');
     background-size: cover;
     background-position: center;
     min-height: 72vh;

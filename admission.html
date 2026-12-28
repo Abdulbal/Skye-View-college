@@ -1,256 +1,216 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Apply for admission to Skye-View College and explore our academic programmes and opportunities.">
-    <meta property="og:title" content="Admission | Skye-View College">
-    <meta property="og:description" content="Apply for admission to Skye-View College and explore our academic programmes and opportunities.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://skye-view-college.netlify.app/Admission.html">
-    <meta property="og:image" content="svc-removebg-preview.png">
-    <meta property="og:image:alt" content="Skye-View College logo">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Admission | Skye-View College">
-    <meta name="twitter:description" content="Apply for admission to Skye-View College and explore our academic programmes and opportunities.">
-    <meta name="twitter:image" content="svc-removebg-preview.png">
-    <title>Admission | Skye-View</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">    <link rel="icon" type="image/png" href="svc-removebg-preview.png">
-    <link rel="apple-touch-icon" href="svc-removebg-preview.png">    <link rel="shortcut icon" href="svc-removebg-preview.png" type="image/x-icon">
-    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission | Skye-View College</title>
+  <meta name="description" content="Apply for admission to Skye-View College for the 2026/2027 academic session. Entrance examinations begin on 19th October 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/tailwind-custom.css">
+  <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
 </head>
-<body>
-   <header>
-      <img src="svc-removebg-preview.png" alt="Skye-View Logo">
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+<body class="font-sans bg-white text-navy antialiased">
+  <header class="site-header fixed top-4 left-0 right-0 z-50 px-4 pointer-events-none" id="siteHeader">
+    <div class="nav-shell pointer-events-auto max-w-[1160px] mx-auto bg-white border border-navy/10 rounded-full py-2.5 px-3 pl-6 flex items-center justify-between gap-4 transition-all duration-300">
+      <a class="inline-flex items-center gap-2.5 shrink-0" href="index.html">
+        <img class="w-9 h-9 object-contain" src="assets/images/brand/logo.png" alt="Skye-View College crest" width="40" height="40">
+        <span class="font-display text-[1.0625rem] font-extrabold text-navy tracking-tight">Skye-View College</span>
+      </a>
+      <button class="nav-toggle inline-flex lg:hidden w-10 h-10 rounded-full border border-navy/15 bg-ice flex-col items-center justify-center gap-1.5" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">
+        <span class="w-4 h-0.5 bg-navy transition-all"></span><span class="w-4 h-0.5 bg-navy transition-all"></span><span class="w-4 h-0.5 bg-navy transition-all"></span>
       </button>
-      <nav>
-          <ul>
-              <li class="nav-list"><a href="Index.html">Home</a></li>
-              <li class="nav-list about-nav about">
-                  About <ion-icon name="caret-down-outline" class="down_icon"></ion-icon>
-                  <div class="sub_about" aria-label="About submenu">
-                      <a class="sub_about-li" href="History.html">History</a>
-                      <a class="sub_about-li" href="Mission&Vision.html">Mission, Vission and Values</a>
-                      <a class="sub_about-li" href="boards.html">Board Of Directors</a>
-                      <a class="sub_about-li" href="">Principal Welcome Speech</a>
-                      <a class="sub_about-li" href="">Partnership & Affiliations</a>
-                  </div>
-              </li>
-              <li class="nav-list"><a href="Admission.html">Admission</a></li>
-              <li class="nav-list"><a href="Gallery.html">Gallery</a></li>
-              <li class="nav-list"><a href="Index.html#contact">Contact</a></li>
-              <li class="nav-list cta"><a href="#apply">Apply Now!</a></li>
-          </ul>
+      <nav class="site-nav hidden lg:flex absolute lg:static top-[calc(100%+8px)] left-4 right-4 bg-white lg:bg-transparent border lg:border-0 border-navy/15 rounded-3xl p-6 lg:p-0 flex-col lg:flex-row lg:items-center gap-4 lg:gap-6" id="primaryNav" aria-label="Primary navigation">
+        <ul class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-6">
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="index.html">Home</a></li>
+          <li class="relative group">
+            <button class="text-[0.9375rem] font-semibold text-navy hover:text-royal inline-flex items-center gap-1.5 transition-colors" type="button" aria-expanded="false">About
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lg:absolute lg:top-[calc(100%+12px)] lg:left-0 lg:min-w-[220px] bg-white lg:border lg:border-navy/15 rounded-2xl lg:p-3 flex flex-col gap-1.5 pt-2 pl-4 lg:opacity-0 lg:invisible lg:group-hover:opacity-100 lg:group-hover:visible lg:group-focus-within:opacity-100 lg:group-focus-within:visible transition-all" role="menu">
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="history.html" role="menuitem">History</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="mission-vision.html" role="menuitem">Mission, Vision &amp; Values</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="boards.html" role="menuitem">Board of Directors</a>
+              <a class="text-sm text-inkmuted hover:text-royal py-1" href="partnership.html" role="menuitem">Partnership &amp; Affiliations</a>
+            </div>
+          </li>
+          <li><a class="text-[0.9375rem] font-semibold text-royal transition-colors" href="admission.html" aria-current="page">Admission</a></li>
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="gallery.html">Gallery</a></li>
+          <li><a class="text-[0.9375rem] font-semibold text-navy hover:text-royal transition-colors" href="index.html#contact">Contact</a></li>
+        </ul>
+        <a class="group inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-brandred hover:bg-brandred-hover text-white text-sm font-bold transition-colors whitespace-nowrap" href="#apply"><span>Apply Now</span>
+          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </nav>
-   </header>
+    </div>
+  </header>
 
-   <main>
-    <section class="admission-hero">
-      <div class="admission-hero-content">
-        <p class="eyebrow">Admission 2026/2027</p>
-        <h1>Join the Skye-View community</h1>
-        <p>We are now accepting applications for the next academic session. At Skye-View, we nurture confident learners, strong leaders, and responsible citizens through quality teaching and a values-based school culture.</p>
-        <div class="admission-hero-actions">
-          <a href="#apply" class="primary-btn">Apply Now</a>
-          <a href="#requirements" class="secondary-btn">View Requirements</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="admission-details">
-      <div class="admission-info">
-        <h2>Admissions open</h2>
-        <p>Admission into Skye-View is now available for the 2026/2027 academic session. Entrance examinations are scheduled for 19th October 2026.</p>
-      </div>
-
-      <div class="admission-stats">
-        <div class="stat-box">
-          <span class="stat-number">2026/2027</span>
-          <span class="stat-label">Academic Session</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-number">19 Oct</span>
-          <span class="stat-label">Entrance Exams</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-number">Open</span>
-          <span class="stat-label">Application</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="admission-process" id="apply">
-      <div class="section-heading">
-        <h3>How to apply</h3>
-        <h2>Simple and transparent admission process</h2>
-      </div>
-
-      <div class="process-grid">
-        <div class="process-card">
-          <span class="process-number">01</span>
-          <h4>Complete the form</h4>
-          <p>Fill out the school application form online or obtain the hard copy from the school office.</p>
-        </div>
-
-        <div class="process-card">
-          <span class="process-number">02</span>
-          <h4>Submit documents</h4>
-          <p>Provide the required documents, including previous academic records and identification details.</p>
-        </div>
-
-        <div class="process-card">
-          <span class="process-number">03</span>
-          <h4>Entrance exam</h4>
-          <p>Eligible candidates sit for the entrance examination to determine placement and readiness.</p>
-        </div>
-
-        <div class="process-card">
-          <span class="process-number">04</span>
-          <h4>Final enrolment</h4>
-          <p>Successful applicants complete registration and receive their enrolment details.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="admission-requirements" id="requirements">
-      <div class="section-heading">
-        <h3>Requirements</h3>
-        <h2>What you need to get started</h2>
-      </div>
-
-      <div class="requirements-grid">
-        <div class="requirement-item">
-          <ion-icon name="document-outline"></ion-icon>
-          <div>
-            <h4>Birth certificate</h4>
-            <p>Official birth record of the applicant.</p>
+  <main>
+    <section class="bg-ice pt-36 pb-16" aria-labelledby="admission-hero-heading">
+      <div class="max-w-[1240px] mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8">
+          <h1 class="font-display font-extrabold text-[clamp(2.375rem,5.5vw,4.5rem)] leading-[1.04] tracking-tight max-w-[15ch] text-navy" id="admission-hero-heading" data-split-words>Join the Skye-View community</h1>
+          <p class="mt-4 max-w-[54ch] text-[1.0625rem] text-inkmuted">We are now accepting applications for the 2026/2027 academic session. Entrance examinations are scheduled for 19th October 2026.</p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a class="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brandred hover:bg-brandred-hover text-white text-[0.9375rem] font-bold transition-colors" href="#apply"><span>How to Apply</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-royal hover:bg-navy text-white text-[0.9375rem] font-bold transition-colors" href="#requirements"><span>View Requirements</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
         </div>
-
-        <div class="requirement-item">
-          <ion-icon name="school-outline"></ion-icon>
-          <div>
-            <h4>Academic records</h4>
-            <p>Previous school report or transfer certificate if applicable.</p>
-          </div>
-        </div>
-
-        <div class="requirement-item">
-          <ion-icon name="image-outline"></ion-icon>
-          <div>
-            <h4>Passport photograph</h4>
-            <p>Recent passport-sized photograph for the student record.</p>
-          </div>
-        </div>
-
-        <div class="requirement-item">
-          <ion-icon name="people-outline"></ion-icon>
-          <div>
-            <h4>Parent details</h4>
-            <p>Contact information and relevant guardian details for communication.</p>
-          </div>
+        <div class="lg:col-span-4 bg-white text-navy rounded-3xl p-8" data-stagger>
+          <strong class="block font-display text-[clamp(2.25rem,4vw,3.25rem)] font-extrabold text-brandred leading-none">19 Oct 2026</strong>
+          <span class="block mt-2 text-inkmuted font-medium">Entrance examinations begin for the 2026/2027 Academic Session — Application Open</span>
         </div>
       </div>
     </section>
 
-    <section class="admission-cta">
-      <div class="cta-box">
-        <h3>Ready to begin?</h3>
-        <p>Take the next step toward a quality education rooted in excellence, character, and purpose.</p>
-        <a href="mailto:info@skye-view.com" class="primary-btn">Contact Admissions</a>
+    <section class="py-20 bg-white" id="apply" aria-labelledby="process-heading">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <div class="max-w-[680px] mb-10">
+          <h2 class="font-display font-extrabold text-[clamp(2rem,4vw,3rem)] leading-[1.04] tracking-tight text-navy" id="process-heading">Simple and transparent admission process</h2>
+          <p class="mt-4 text-inkmuted">Four clear steps from obtaining your form to completing final student enrolment.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="rounded-3xl p-8 bg-navy text-white flex flex-col gap-4" data-stagger>
+            <span class="font-display text-2xl font-extrabold text-skybrand">01</span>
+            <h3 class="font-display text-xl font-bold">Complete the form</h3>
+            <p class="text-white/80">Fill out the school application form online or obtain the hard copy from the school office.</p>
+          </article>
+          <article class="rounded-3xl p-8 bg-softpink flex flex-col gap-4" data-stagger>
+            <span class="font-display text-2xl font-extrabold text-brandred">02</span>
+            <h3 class="font-display text-xl font-bold text-navy">Submit documents</h3>
+            <p class="text-inkmuted">Provide the required documents, including previous academic records and identification details.</p>
+          </article>
+          <article class="rounded-3xl p-8 bg-pastelblue flex flex-col gap-4" data-stagger>
+            <span class="font-display text-2xl font-extrabold text-royal">03</span>
+            <h3 class="font-display text-xl font-bold text-navy">Entrance exam</h3>
+            <p class="text-inkmuted">Eligible candidates sit for the entrance examination to determine placement and readiness.</p>
+          </article>
+          <article class="rounded-3xl p-8 bg-white border border-navy/15 flex flex-col gap-4" data-stagger>
+            <span class="font-display text-2xl font-extrabold text-navy">04</span>
+            <h3 class="font-display text-xl font-bold text-navy">Final enrolment</h3>
+            <p class="text-inkmuted">Successful applicants complete registration and receive their enrolment details.</p>
+          </article>
+        </div>
       </div>
     </section>
-   </main>
 
-   <footer>
-       <div class="footer_grid">
-         <div class="skye-view_p">
-           <h3 class="footer_h3">Skye-View</h3>
-           <p>Skye-View College provides a nurturing environment where learners grow academically, spiritually, and socially while building confidence and character.</p>
-           <div class="icons">
-             <ion-icon name="logo-facebook"></ion-icon>
-             <ion-icon name="logo-instagram"></ion-icon>
-             <ion-icon name="logo-whatsapp"></ion-icon>
-             <ion-icon name="logo-x"></ion-icon>
-           </div>
-         </div>
-         <div class="quick_links">
-           <h3 class="footer_h3">Quick Links</h3>
-           <li><a href="History.html">History</a></li>
-           <li><a href="Mission&Vision.html">Mission & Vision</a></li>
-           <li><a href="boards.html">Board</a></li>
-           <li><a href="Admission.html">Admission</a></li>
-         </div>
-         <div class="contact_us" id="contact">
-           <h3 class="footer_h3">Contact Us</h3>
-           <p><ion-icon name="mail"></ion-icon> info@skye-view.com</p>
-           <p><ion-icon name="call"></ion-icon> +234 813 456 7890</p>
-           <p><ion-icon name="location"></ion-icon> 14, Adeokun Street Oworonshoki Lagos</p>
-         </div>
-       </div>
-       <div class="footer-credit">
-         <p>Developed by TechTitan Abdullah Balogun</p>
-       </div>
-   </footer>
+    <section class="py-20 bg-ice" id="requirements" aria-labelledby="req-heading">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <div class="max-w-[680px] mb-10">
+          <h2 class="font-display font-extrabold text-[clamp(2rem,4vw,3rem)] leading-[1.04] tracking-tight text-navy" id="req-heading">What you need to get started</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="rounded-3xl p-8 bg-white border border-navy/15 flex flex-col gap-4" data-stagger>
+            <svg class="text-royal" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" data-draw>
+              <path d="M10 6H24L30 12V34H10V6Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M15 20H25M15 26H22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-display text-xl font-bold text-navy">Birth certificate</h3>
+            <p class="text-inkmuted">Official birth record of the applicant.</p>
+          </article>
 
-   <script>
-     const header = document.querySelector('header');
-     const navToggle = document.querySelector('.nav-toggle');
+          <article class="rounded-3xl p-8 bg-softpink flex flex-col gap-4" data-stagger>
+            <svg class="text-brandred" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" data-draw>
+              <path d="M6 16L20 9L34 16L20 23L6 16Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11 19V28C11 28 15 31 20 31C25 31 29 28 29 28V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-display text-xl font-bold text-navy">Academic records</h3>
+            <p class="text-inkmuted">Previous school report or transfer certificate if applicable.</p>
+          </article>
 
-     if (header && navToggle) {
-       navToggle.addEventListener('click', () => {
-         const isOpen = header.classList.toggle('nav-open');
-         navToggle.classList.toggle('is-open', isOpen);
-         navToggle.setAttribute('aria-expanded', String(isOpen));
-       });
+          <article class="rounded-3xl p-8 bg-pastelblue flex flex-col gap-4" data-stagger>
+            <svg class="text-royal" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" data-draw>
+              <path d="M7 9H33V31H7V9Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M11 26L17 20L22 25L26 21L30 26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3 class="font-display text-xl font-bold text-navy">Passport photograph</h3>
+            <p class="text-inkmuted">Recent passport-sized photograph for the student record.</p>
+          </article>
 
-       header.querySelectorAll('a').forEach((link) => {
-         link.addEventListener('click', () => {
-           header.classList.remove('nav-open');
-           navToggle.classList.remove('is-open');
-           navToggle.setAttribute('aria-expanded', 'false');
-         });
-       });
-     }
-   </script>
-<script>
-(() => {
-  const selectors = 'main section, main .container, main .value-card, main .review, main .gallery-item, main .place-card, main .history_hero_card, main .feature, main .team-card, main .about_content, main .contact_form, main .faq-item, footer .footer_grid, footer .quick_links, footer .contact_us';
-  const revealItems = document.querySelectorAll(selectors);
+          <article class="rounded-3xl p-8 bg-white border border-navy/15 flex flex-col gap-4" data-stagger>
+            <svg class="text-brandred" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" data-draw>
+              <path d="M20 20C23.3 20 26 17.3 26 14C26 10.7 23.3 8 20 8C16.7 8 14 10.7 14 14C14 17.3 16.7 20 20 20Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M9 32C10.5 26.5 14.8 24 20 24C25.2 24 29.5 26.5 31 32" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-display text-xl font-bold text-navy">Parent details</h3>
+            <p class="text-inkmuted">Contact information and relevant guardian details for communication.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  if (!('IntersectionObserver' in window)) {
-    revealItems.forEach((el) => el.classList.add('reveal', 'is-visible'));
-    return;
-  }
+    <section class="py-20 bg-white">
+      <div class="max-w-[1240px] mx-auto px-4">
+        <div class="bg-navy text-white rounded-[32px] p-8 lg:p-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div>
+            <h2 class="font-display font-extrabold text-[clamp(2rem,4vw,3.25rem)] leading-[1.04]">Ready to begin?</h2>
+            <p class="mt-4 max-w-[52ch] text-white/80">Take the next step toward a quality education rooted in character, discipline, and purpose.</p>
+          </div>
+          <a class="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brandred hover:bg-brandred-hover text-white text-[0.9375rem] font-bold transition-colors whitespace-nowrap" href="mailto:info@skye-view.com"><span>Contact Admissions</span>
+            <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  <footer class="bg-navy text-white pt-20 pb-8">
+    <div class="max-w-[1240px] mx-auto px-4">
+      <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-6 pb-12 border-b border-white/15">
+        <a class="inline-flex items-center gap-4" href="index.html">
+          <img class="bg-white rounded-xl p-1" src="assets/images/brand/logo.png" alt="Skye-View College crest" width="52" height="52">
+          <div>
+            <strong class="block font-display text-2xl">Skye-View College</strong>
+            <span class="text-sm text-skybrand">Knowledge is Light &middot; Read &middot; Learn &middot; Impact</span>
+          </div>
+        </a>
+        <p class="max-w-[52ch] text-white/75">Skye-View College provides a welcoming environment where learners grow academically, spiritually, and socially while building the confidence to lead with integrity.</p>
+      </div>
+      <div class="py-12 grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-white/15">
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">About School</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li><a class="hover:text-white transition-colors" href="history.html">History</a></li>
+            <li><a class="hover:text-white transition-colors" href="mission-vision.html">Mission, Vision &amp; Values</a></li>
+            <li><a class="hover:text-white transition-colors" href="boards.html">Board of Directors</a></li>
+            <li><a class="hover:text-white transition-colors" href="partnership.html">Partnership &amp; Affiliations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">Admissions &amp; Campus</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li><a class="hover:text-white transition-colors" href="admission.html">Apply for 2026/2027</a></li>
+            <li><a class="hover:text-white transition-colors" href="admission.html#requirements">Admission Requirements</a></li>
+            <li><a class="hover:text-white transition-colors" href="gallery.html">School Gallery</a></li>
+            <li><a class="hover:text-white transition-colors" href="index.html#faq">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-base text-skybrand mb-4">Reach Us</h3>
+          <ul class="flex flex-col gap-2.5 text-white/75">
+            <li>14, Adeokun Street, Oworonshoki, Lagos</li>
+            <li><a class="hover:text-white transition-colors" href="tel:+2348134567890">+234 813 456 7890</a></li>
+            <li><a class="hover:text-white transition-colors" href="mailto:info@skye-view.com">info@skye-view.com</a></li>
+            <li>Mon – Fri: 7:00am – 4:00pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-wrap justify-between gap-4 text-xs text-white/70">
+        <span>&copy; 2026 Skye-View College. All rights reserved.</span>
+        <span>Developed by TechTitan Abdullah Balogun</span>
+      </div>
+    </div>
+  </footer>
 
-  revealItems.forEach((el) => {
-    if (!el.closest('.modal')) {
-      el.classList.add('reveal');
-      observer.observe(el);
-    }
-  });
-})();
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
-
